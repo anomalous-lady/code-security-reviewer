@@ -1,0 +1,49 @@
+name: code-security-reviewer
+version: "1.0.0"
+description: >
+  A real-world code security review environment where AI agents analyze
+  Python code snippets to identify security vulnerabilities including
+  SQL injection, hardcoded credentials, insecure deserialization, and
+  path traversal attacks. Tasks progress from easy to hard.
+
+tasks:
+  - id: sql-injection
+    description: "Identify SQL injection vulnerabilities in Python code using f-string query construction."
+    difficulty: easy
+    max_steps: 3
+    success_threshold: 0.5
+
+  - id: hardcoded-secrets
+    description: "Detect hardcoded API keys, passwords, and credentials exposed in source code."
+    difficulty: medium
+    max_steps: 3
+    success_threshold: 0.5
+
+  - id: multi-vuln
+    description: "Identify multiple vulnerability types simultaneously: SQL injection, hardcoded secrets, insecure deserialization, and path traversal."
+    difficulty: hard
+    max_steps: 3
+    success_threshold: 0.5
+
+observation_space:
+  type: text
+  description: "Python source code snippet to be analyzed for security vulnerabilities."
+
+action_space:
+  type: text
+  description: "Agent's natural language security analysis identifying vulnerabilities and suggesting fixes."
+
+reward:
+  type: float
+  range: [0.0, 1.0]
+  description: >
+    Reward is proportional to the completeness of the vulnerability analysis.
+    Partial credit is given for each correctly identified vulnerability indicator.
+    Full reward (1.0) requires identifying all key vulnerability types and providing fix suggestions.
+
+endpoints:
+  reset: POST /reset
+  step: POST /step
+  state: GET /state
+  health: GET /health
+  tasks: GET /tasks
